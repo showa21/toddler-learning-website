@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎈 Toddler Learning Fun 🎈</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #d4fc79 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: bounceIn 1s;
+        }
+
+        .header h1 {
+            font-size: 4em;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 2em;
+            display: inline-block;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .menu-button {
+            background: white;
+            border: none;
+            border-radius: 30px;
+            padding: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .menu-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .menu-button:active {
+            transform: scale(0.95);
+        }
+
+        .menu-emoji {
+            font-size: 5em;
+            margin-bottom: 15px;
+            display: block;
+            animation: wiggle 2s infinite;
+        }
+
+        .menu-title {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .activity-container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.5s;
+        }
+
+        .activity-container.active {
+            display: block;
+        }
+
+        .activity-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .activity-title {
+            font-size: 3em;
+            color: #8e44ad;
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .learning-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .learning-card:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .learning-card:active {
+            transform: scale(0.95);
+        }
+
+        .card-content {
+            font-size: 5em;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .card-subtext {
+            font-size: 1.3em;
+            color: rgba(255,255,255,0.9);
+            margin-top: 10px;
+        }
+
+        .shape-display {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+        }
+
+        .shape-circle {
+            border-radius: 50%;
+        }
+
+        .shape-square {
+            /* Square shape */
+        }
+
+        .shape-triangle {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 104px solid white;
+        }
+
+        .color-card {
+            min-height: 200px;
+        }
+
+        .instruction-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: pulse 3s infinite;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8em;
+            z-index: 1000;
+            pointer-events: none;
+            animation: celebrate 1s;
+            display: none;
+        }
+
+        .celebration.show {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.5) rotate(180deg); }
+            100% { transform: translate(-50%, -50%) scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .menu-button { padding: 25px; }
+            .menu-emoji { font-size: 3.5em; }
+            .menu-title { font-size: 1.5em; }
+            .activity-title { font-size: 2em; }
+            .card-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎈 Learning Time! 🎈</h1>
+            <div class="score-display" id="scoreDisplay">⭐ Stars: 0 ⭐</div>
+        </div>
+
+        <div class="instruction-banner">
+            👏 Tap anything to hear it! 🔊
+        </div>
+
+        <!-- Main Menu -->
+        <div class="menu-container" id="mainMenu">
+            <button class="menu-button" onclick="showActivity('shapes')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <span class="menu-emoji">⭐</span>
+                <span class="menu-title">Shapes</span>
+            </button>
+            <button class="menu-button" onclick="showActivity('colors')" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                <span class="menu-emoji">🎨</span>
+                <span class="menu-title">Colors</span>
+            </button>
+            <button class="menu-button" onclick="showActivity('numbers')" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                <span class="menu-emoji">🔢</span>
+                <span class="menu-title">Numbers</span>
+            </button>
+            <button class="menu-button" onclick="showActivity('animals')" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white;">
+                <span class="menu-emoji">🦁</span>
+                <span class="menu-title">Animals</span>
+            </button>
+            <button class="menu-button" onclick="showActivity('letters')" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+                <span class="menu-emoji">🔤</span>
+                <span class="menu-title">Letters</span>
+            </button>
+            <button class="menu-button" onclick="showActivity('emotions')" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white;">
+                <span class="menu-emoji">😊</span>
+                <span class="menu-title">Feelings</span>
+            </button>
+        </div>
+
+        <!-- Shapes Activity -->
+        <div class="activity-container" id="shapesActivity">
+            <div class="activity-header">
+                <h2 class="activity-title">🔶 Learn Shapes! 🔶</h2>
+                <button class="back-button" onclick="showMenu()">← Back to Menu</button>
+            </div>
+            <div class="card-grid" id="shapesGrid"></div>
+        </div>
+
+        <!-- Colors Activity -->
+        <div class="activity-container" id="colorsActivity">
+            <div class="activity-header">
+                <h2 class="activity-title">🎨 Learn Colors! 🎨</h2>
+                <button class="back-button" onclick="showMenu()">← Back to Menu</button>
+            </div>
+            <div class="card-grid" id="colorsGrid"></div>
+        </div>
+
+        <!-- Numbers Activity -->
+        <div class="activity-container" id="numbersActivity">
+            <div class="activity-header">
+                <h2 class="activity-title">🔢 Count with Me! 🔢</h2>
+                <button class="back-button" onclick="showMenu()">← Back to Menu</button>
+            </div>
+            <div class="card-grid" id="numbersGrid"></div>
+        </div>
+
+        <!-- Animals Activity -->
+        <div class="activity-container" id="animalsActivity">
+            <div class="activity-header">
+                <h2 class="activity-title">🦁 Meet the Animals! 🦁</h2>
+                <button class="back-button" onclick="showMenu()">← Back to Menu</button>
+            </div>
+            <div class="card-grid" id="animalsGrid"></div>
+        </div>
+
+        <!-- Letters Activity -->
+        <div class="activity-container" id="lettersActivity">
+            <div class="activity-header">
+                <h2 class="activity-title">🔤 Learn Letters! 🔤</h2>
+                <button class="back-button" onclick="showMenu()">← Back to Menu</button>
+            </div>
+            <div class="card-grid" id="lettersGrid"></div>
+        </div>
+
+        <!-- Emotions Activity -->
+        <div class="activity-container" id="emotionsActivity">
+            <div class="activity-header">
+                <h2 class="activity-title">😊 My Feelings! 😊</h2>
+                <button class="back-button" onclick="showMenu()">← Back to Menu</button>
+            </div>
+            <div class="card-grid" id="emotionsGrid"></div>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">🎉</div>
+
+    <script>
+        let score = 0;
+
+        // Data
+        const shapes = [
+            { name: 'Circle', shape: '●', color: '#e74c3c', type: 'circle' },
+            { name: 'Square', shape: '■', color: '#3498db', type: 'square' },
+            { name: 'Triangle', shape: '▲', color: '#2ecc71', type: 'triangle' },
+            { name: 'Star', shape: '⭐', color: '#f39c12', type: 'star' },
+            { name: 'Heart', shape: '❤️', color: '#e91e63', type: 'heart' }
+        ];
+
+        const colors = [
+            { name: 'Red', color: '#e74c3c' },
+            { name: 'Blue', color: '#3498db' },
+            { name: 'Yellow', color: '#f1c40f' },
+            { name: 'Green', color: '#2ecc71' },
+            { name: 'Orange', color: '#e67e22' },
+            { name: 'Purple', color: '#9b59b6' },
+            { name: 'Pink', color: '#e91e63' },
+            { name: 'Brown', color: '#8d6e63' }
+        ];
+
+        const numbers = [
+            { num: 1, word: 'One', emoji: '🐶' },
+            { num: 2, word: 'Two', emoji: '🐱🐱' },
+            { num: 3, word: 'Three', emoji: '🐆🐆🐆' },
+            { num: 4, word: 'Four', emoji: '🐠🐠🐠🐠' },
+            { num: 5, word: 'Five', emoji: '🐝🐝🐝🐝🐝' },
+            { num: 6, word: 'Six', emoji: '🌟🌟🌟🌟🌟🌟' },
+            { num: 7, word: 'Seven', emoji: '🍎🍎🍎🍎🍎🍎🍎' },
+            { num: 8, word: 'Eight', emoji: '🎈🎈🎈🎈🎈🎈🎈🎈' },
+            { num: 9, word: 'Nine', emoji: '🌼🌼🌼🌼🌼🌼🌼🌼🌼' },
+            { num: 10, word: 'Ten', emoji: '⚽⚽⚽⚽⚽⚽⚽⚽⚽⚽' }
+        ];
+
+        const animals = [
+            { name: 'Dog', emoji: '🐶', sound: 'Woof woof!' },
+            { name: 'Cat', emoji: '🐱', sound: 'Meow!' },
+            { name: 'Cow', emoji: '🐮', sound: 'Moo!' },
+            { name: 'Duck', emoji: '🦆', sound: 'Quack quack!' },
+            { name: 'Lion', emoji: '🦁', sound: 'Roar!' },
+            { name: 'Elephant', emoji: '🐘', sound: 'Trumpet!' },
+            { name: 'Pig', emoji: '🐷', sound: 'Oink oink!' },
+            { name: 'Frog', emoji: '🐸', sound: 'Ribbit!' }
+        ];
+
+        const letters = [
+            { letter: 'A', word: 'Apple', emoji: '🍎' },
+            { letter: 'B', word: 'Ball', emoji: '⚽' },
+            { letter: 'C', word: 'Cat', emoji: '🐱' },
+            { letter: 'D', word: 'Dog', emoji: '🐶' },
+            { letter: 'E', word: 'Elephant', emoji: '🐘' },
+            { letter: 'F', word: 'Fish', emoji: '🐠' },
+            { letter: 'G', word: 'Grapes', emoji: '🍇' },
+            { letter: 'H', word: 'House', emoji: '🏠' },
+            { letter: 'I', word: 'Ice Cream', emoji: '🍦' },
+            { letter: 'J', word: 'Juice', emoji: '🧓' },
+            { letter: 'K', word: 'Kite', emoji: '🦡' },
+            { letter: 'L', word: 'Lion', emoji: '🦁' },
+            { letter: 'M', word: 'Monkey', emoji: '🐵' },
+            { letter: 'N', word: 'Nose', emoji: '👃' },
+            { letter: 'O', word: 'Orange', emoji: '🍊' },
+            { letter: 'P', word: 'Pig', emoji: '🐷' },
+            { letter: 'Q', word: 'Queen', emoji: '👑' },
+            { letter: 'R', word: 'Rainbow', emoji: '🌈' },
+            { letter: 'S', word: 'Sun', emoji: '☀️' },
+            { letter: 'T', word: 'Tree', emoji: '🌳' },
+            { letter: 'U', word: 'Umbrella', emoji: '☂️' },
+            { letter: 'V', word: 'Van', emoji: '🚐' },
+            { letter: 'W', word: 'Watermelon', emoji: '🍉' },
+            { letter: 'X', word: 'Xylophone', emoji: '🎹' },
+            { letter: 'Y', word: 'Yoyo', emoji: '🧪' },
+            { letter: 'Z', word: 'Zebra', emoji: '🦓' }
+        ];
+
+        const emotions = [
+            { name: 'Happy', emoji: '😊', color: '#f1c40f' },
+            { name: 'Sad', emoji: '😢', color: '#3498db' },
+            { name: 'Angry', emoji: '😠', color: '#e74c3c' },
+            { name: 'Sleepy', emoji: '😴', color: '#9b59b6' },
+            { name: 'Excited', emoji: '🤩', color: '#e67e22' },
+            { name: 'Surprised', emoji: '😮', color: '#1abc9c' }
+        ];
+
+        // Text-to-speech function
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1.2;
+                window.speechSynthesis.speak(utterance);
+            }
+            celebrate();
+        }
+
+        // Celebration animation
+        function celebrate() {
+            score++;
+            document.getElementById('scoreDisplay').textContent = `⭐ Stars: ${score} ⭐`;
+            const celebration = document.getElementById('celebration');
+            const emojis = ['🎉', '🌟', '⭐', '🎊', '🎈', '🏆', '👏'];
+            celebration.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            celebration.classList.add('show');
+            setTimeout(() => celebration.classList.remove('show'), 1000);
+        }
+
+        // Navigation
+        function showMenu() {
+            document.querySelectorAll('.activity-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('mainMenu').style.display = 'grid';
+        }
+
+        function showActivity(activity) {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById(activity + 'Activity').classList.add('active');
+        }
+
+        // Initialize Shapes
+        const shapesGrid = document.getElementById('shapesGrid');
+        shapes.forEach(shape => {
+            const card = document.createElement('button');
+            card.className = 'learning-card';
+            card.style.background = `linear-gradient(135deg, ${shape.color}, ${adjustColor(shape.color, -30)})`;
+            card.onclick = () => speak(shape.name);
+            card.innerHTML = `
+                <div class="card-content">${shape.shape}</div>
+                <div class="card-text">${shape.name}</div>
+            `;
+            shapesGrid.appendChild(card);
+        });
+
+        // Initialize Colors
+        const colorsGrid = document.getElementById('colorsGrid');
+        colors.forEach(color => {
+            const card = document.createElement('button');
+            card.className = 'learning-card color-card';
+            card.style.background = color.color;
+            card.onclick = () => speak(color.name);
+            card.innerHTML = `<div class="card-text" style="font-size: 2.5em;">${color.name}</div>`;
+            colorsGrid.appendChild(card);
+        });
+
+        // Initialize Numbers
+        const numbersGrid = document.getElementById('numbersGrid');
+        numbers.forEach(num => {
+            const card = document.createElement('button');
+            card.className = 'learning-card';
+            card.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+            card.onclick = () => speak(`${num.num}. ${num.word}`);
+            card.innerHTML = `
+                <div class="card-content" style="font-size: 4em;">${num.num}</div>
+                <div class="card-content" style="font-size: 2em;">${num.emoji}</div>
+                <div class="card-text">${num.word}</div>
+            `;
+            numbersGrid.appendChild(card);
+        });
+
+        // Initialize Animals
+        const animalsGrid = document.getElementById('animalsGrid');
+        animals.forEach(animal => {
+            const card = document.createElement('button');
+            card.className = 'learning-card';
+            card.style.background = 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)';
+            card.onclick = () => speak(`${animal.name} says ${animal.sound}`);
+            card.innerHTML = `
+                <div class="card-content">${animal.emoji}</div>
+                <div class="card-text">${animal.name}</div>
+                <div class="card-subtext">${animal.sound}</div>
+            `;
+            animalsGrid.appendChild(card);
+        });
+
+        // Initialize Letters
+        const lettersGrid = document.getElementById('lettersGrid');
+        letters.forEach(letter => {
+            const card = document.createElement('button');
+            card.className = 'learning-card';
+            card.style.background = 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)';
+            card.onclick = () => speak(`${letter.letter} for ${letter.word}`);
+            card.innerHTML = `
+                <div class="card-content" style="font-size: 4em;">${letter.letter}</div>
+                <div class="card-content" style="font-size: 3em;">${letter.emoji}</div>
+                <div class="card-text">${letter.word}</div>
+            `;
+            lettersGrid.appendChild(card);
+        });
+
+        // Initialize Emotions
+        const emotionsGrid = document.getElementById('emotionsGrid');
+        emotions.forEach(emotion => {
+            const card = document.createElement('button');
+            card.className = 'learning-card';
+            card.style.background = `linear-gradient(135deg, ${emotion.color}, ${adjustColor(emotion.color, -30)})`;
+            card.onclick = () => speak(`I feel ${emotion.name}`);
+            card.innerHTML = `
+                <div class="card-content">${emotion.emoji}</div>
+                <div class="card-text">${emotion.name}</div>
+            `;
+            emotionsGrid.appendChild(card);
+        });
+
+        // Helper function to adjust color brightness
+        function adjustColor(color, amount) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+        }
+    </script>
+</body>
+</html>
